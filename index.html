@@ -24,59 +24,20 @@
         <main class="glass-panel">
             <form id="icms-form">
                 <div class="form-group">
-                    <label for="tipoCalculo">Tipo de Cálculo</label>
-                    <select id="tipoCalculo" required>
-                        <option value="st">Com Encerramento (ICMS ST)</option>
-                        <option value="normal">Sem Encerramento (Diferencial)</option>
-                    </select>
+                    <label for="valorNota">Valor da Nota (R$)</label>
+                    <input type="number" id="valorNota" step="0.01" min="0" placeholder="0.00" required>
                 </div>
                 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="valorProduto">Valor da Mercadoria (R$)</label>
-                        <input type="number" id="valorProduto" step="0.01" min="0" placeholder="0.00" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="frete">Frete e Outros (R$)</label>
-                        <input type="number" id="frete" step="0.01" min="0" placeholder="0.00">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="aliqInterestadual">Alíquota Interestadual (%)</label>
-                        <input type="number" id="aliqInterestadual" step="0.01" min="0" max="100" placeholder="Ex: 12" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="aliqInterna">Alíquota Interna (%)</label>
-                        <input type="number" id="aliqInterna" step="0.01" min="0" max="100" placeholder="Ex: 18" required>
-                    </div>
-                </div>
-
-                <div class="form-group" id="mva-group">
-                    <label for="mva">MVA / IVA (%)</label>
-                    <input type="number" id="mva" step="0.01" min="0" placeholder="Margem de Valor Agregado" required>
+                <div class="form-group">
+                    <label for="valorIcms">Valor do ICMS (R$)</label>
+                    <input type="number" id="valorIcms" step="0.01" min="0" placeholder="0.00" required>
                 </div>
 
                 <button type="submit" class="btn-calculate">Calcular ICMS</button>
             </form>
 
             <div id="results" class="results-panel hidden">
-                <h2>Resultados</h2>
-                <div class="result-item">
-                    <span>Base de Cálculo:</span>
-                    <span id="resBaseCalc" class="highlight">R$ 0,00</span>
-                </div>
-                <div class="result-item">
-                    <span>ICMS Interestadual:</span>
-                    <span id="resIcmsInter">R$ 0,00</span>
-                </div>
-                <div class="result-item">
-                    <span>ICMS Interno:</span>
-                    <span id="resIcmsInt">R$ 0,00</span>
-                </div>
+                <h2>Resultado</h2>
                 <div class="result-item total-item">
                     <span>Valor a Recolher:</span>
                     <span id="resRecolher" class="highlight-total">R$ 0,00</span>
