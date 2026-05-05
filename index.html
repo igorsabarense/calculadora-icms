@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Antecipação de ICMS</title>
+    <meta name="description" content="Calculadora ágil e moderna para Antecipação de ICMS com ou sem ST.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    <div class="container">
+        <header>
+            <h1>Antecipação de ICMS</h1>
+            <p>Calcule a substituição e a antecipação de forma fácil.</p>
+        </header>
+
+        <main class="glass-panel">
+            <form id="icms-form">
+                <div class="form-group">
+                    <label for="tipoCalculo">Tipo de Cálculo</label>
+                    <select id="tipoCalculo" required>
+                        <option value="st">Com Encerramento (ICMS ST)</option>
+                        <option value="normal">Sem Encerramento (Diferencial)</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="valorProduto">Valor da Mercadoria (R$)</label>
+                        <input type="number" id="valorProduto" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="frete">Frete e Outros (R$)</label>
+                        <input type="number" id="frete" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="aliqInterestadual">Alíquota Interestadual (%)</label>
+                        <input type="number" id="aliqInterestadual" step="0.01" min="0" max="100" placeholder="Ex: 12" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aliqInterna">Alíquota Interna (%)</label>
+                        <input type="number" id="aliqInterna" step="0.01" min="0" max="100" placeholder="Ex: 18" required>
+                    </div>
+                </div>
+
+                <div class="form-group" id="mva-group">
+                    <label for="mva">MVA / IVA (%)</label>
+                    <input type="number" id="mva" step="0.01" min="0" placeholder="Margem de Valor Agregado" required>
+                </div>
+
+                <button type="submit" class="btn-calculate">Calcular ICMS</button>
+            </form>
+
+            <div id="results" class="results-panel hidden">
+                <h2>Resultados</h2>
+                <div class="result-item">
+                    <span>Base de Cálculo:</span>
+                    <span id="resBaseCalc" class="highlight">R$ 0,00</span>
+                </div>
+                <div class="result-item">
+                    <span>ICMS Interestadual:</span>
+                    <span id="resIcmsInter">R$ 0,00</span>
+                </div>
+                <div class="result-item">
+                    <span>ICMS Interno:</span>
+                    <span id="resIcmsInt">R$ 0,00</span>
+                </div>
+                <div class="result-item total-item">
+                    <span>Valor a Recolher:</span>
+                    <span id="resRecolher" class="highlight-total">R$ 0,00</span>
+                </div>
+            </div>
+            
+            <div class="info-alert">
+                Atenção: A lógica original do arquivo <code>antecipacao-icms.jar</code> não pôde ser encontrada na sua pasta Downloads. Este sistema utiliza a lógica contábil padrão e pode ser facilmente customizado no arquivo script.js.
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
